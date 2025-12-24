@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Socket.IO Chat Test Client</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="header">
+                <h1>🚀 Socket.IO Chat Test Client</h1>
+                <p>Real-time testing interface for your chat backend</p>
+            </div>
+
+            <div class="content">
+                <!-- Connection Section -->
+                <div class="section">
+                    <h2>🔌 Connection</h2>
+                    <div id="connectionStatus" class="status disconnected">
+                        ⚠️ Disconnected
+                    </div>
+
+                    <div class="info-box">
+                        <h3>📝 Quick Setup:</h3>
+                        <p>1. Register/Login via Postman at <code>POST https://chat-backend-3zsn.onrender.com/api/auth/login</code></p>
+                        <p>2. Copy the JWT token from response</p>
+                        <p>3. Paste token below and click Connect</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Server URL:</label>
+                        <input type="text" id="serverUrl" value="https://chat-backend-3zsn.onrender.com"
+                            placeholder="https://chat-backend-3zsn.onrender.com">
+                        <small style="color: #666; font-size: 12px; display: block; margin-top: 5px;">
+                            💡 Backend deployed at: <a href="https://chat-backend-3zsn.onrender.com" target="_blank" style="color: #4CAF50;">https://chat-backend-3zsn.onrender.com</a>
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>JWT Token:</label>
+                        <textarea id="jwtToken" rows="3" placeholder="Paste your JWT token here..."></textarea>
+                    </div>
+
+                    <button id="connectBtn" onclick="connectSocket()">Connect</button>
+                    <button id="disconnectBtn" onclick="disconnectSocket()" disabled>Disconnect</button>
+
+                    <h2 style="margin-top: 20px;">👥 Online Users</h2>
+                    <div class="online-users" id="onlineUsers">
+                        <p style="color: #999;">Connect to see online users...</p>
+                    </div>
+                </div>
+
+                <!-- Messaging Section -->
+                <div class="section">
+                    <h2>💬 Send Message</h2>
+
+                    <div class="form-group">
+                        <label>Receiver User ID:</label>
+                        <input type="text" id="receiverId" placeholder="Paste receiver's user ID">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Message:</label>
+                        <textarea id="messageContent" rows="3" placeholder="Type your message..."></textarea>
+                    </div>
+
+                    <button onclick="sendMessage()" id="sendBtn" disabled>Send Message</button>
+
+                    <div style="margin-top: 20px;">
+                        <label>
+                            <input type="checkbox" id="typingCheckbox" onchange="sendTypingIndicator()" disabled>
+                            Show typing indicator
+                        </label>
+                    </div>
+
+                    <h2 style="margin-top: 20px;">📨 Messages</h2>
+                    <div class="typing-indicator" id="typingIndicator"></div>
+                    <div class="messages" id="messagesBox">
+                        <p style="color: #999; text-align: center;">Connect and start chatting...</p>
+                    </div>
+                    <button onclick="clearMessages()">Clear Messages</button>
+                </div>
+            </div>
+
+            <!-- Events Log Section -->
+            <div style="padding: 20px;">
+                <div class="section">
+                    <h2>📊 Events Log</h2>
+                    <div class="messages" id="eventsLog" style="height: 200px;">
+                        <p style="color: #999;">Socket events will appear here...</p>
+                    </div>
+                    <button onclick="clearEvents()">Clear Log</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load Socket.IO from CDN with fallback -->
+        <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"
+            integrity="sha384-/KNQL8Nu5gCHLqwqfQjA689Hhoqgi2S84SNUxC3roTe4EhJ9AfLkp8QiQcU8AMzI" crossorigin="anonymous"
+            onerror="loadSocketIOFallback()"></script>
+
+        <!-- Load custom JavaScript -->
+        <script src="script.js"></script>
+    </body>
+
+</html>
